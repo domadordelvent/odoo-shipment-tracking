@@ -91,13 +91,13 @@ Both methods execute the same business logic, ensuring identical results.
 
 ### FastAPI Swagger
 
-![Swagger](screenshots/fastapi_get.png)
+![Swagger](screenshots/FastAPI_get.png)
 
 ---
 
 ### New Tracking Update
 
-![New Update](screenshots/fastapi_post.png)
+![New Update](screenshots/FastAPI_post.png)
 
 ---
 
