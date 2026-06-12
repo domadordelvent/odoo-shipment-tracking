@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_shipment_tracking_tree" model="ir.ui.view">
+        <field name="name">shipment.tracking.tree</field>
+        <field name="model">shipment.tracking</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="update_icon" width="20px" string=""/>
+                <field name="tracking_number"/>
+                <field name="carrier"/>
+                <field name="current_status"/>
+                <field name="estimated_delivery"/>
+                <field name="last_update"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shipment_tracking_form" model="ir.ui.view">
+        <field name="name">shipment.tracking.form</field>
+        <field name="model">shipment.tracking</field>
+        <field name="arch" type="xml">
+            <form>
+            <header>
+                <button name="action_check_status"
+                        type="object"
+                        string="Check Status"
+                        class="btn-primary"/>
+
+                <button name="action_mark_as_read"
+                        type="object"
+                        string="Mark as Read"
+                        class="btn-secondary"
+                        invisible="not has_new_update"/>
+            </header>
+                <sheet>
+
+                    <group>
+                        
+                        <field name="tracking_number"/>
+                        <field name="carrier"/>
+                        <field name="current_status" readonly="1"/>
+                        <field name="estimated_delivery" readonly="1"/>
+                        <field name="last_update" readonly="1"/>
+                        <field name="has_new_update" readonly="1"/>
+                    </group>
+
+                    <notebook>
+
+                        <page string="Tracking History">
+
+                            <field name="event_ids" readonly="1">
+
+                                <list>
+                                    <field name="event_date"/>
+                                    <field name="status"/>
+                                    <field name="location"/>
+                                    <field name="description"/>
+                                </list>
+
+                            </field>
+
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

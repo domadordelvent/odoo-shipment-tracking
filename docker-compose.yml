@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:15
+    container_name: shipment_tracking_db
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:18
+    container_name: shipment_tracking_odoo
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - odoo_data:/var/lib/odoo
+
+  fastapi:
+    build: ./fastapi-shipment-tracker
+    container_name: shipment_tracking_fastapi
+    ports: 
+      - "8000:8000"
+
+
+volumes:
+  postgres_data:
+  odoo_data:
